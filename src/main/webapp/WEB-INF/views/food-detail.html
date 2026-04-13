@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết món ăn</title>
+    <style>
+        .success { color: green; font-weight: bold; }
+        .box { border: 1px solid #ccc; padding: 15px; width: 400px; }
+    </style>
+</head>
+<body>
+<p th:if="${message}" class="success" th:text="${message}"></p>
+
+<h2>Thông tin món ăn vừa thêm</h2>
+<div class="box" th:object="${food}">
+    <p><strong>ID:</strong> <span th:text="*{id}"></span></p>
+    <p><strong>Tên món:</strong> <span th:text="*{name}"></span></p>
+    <p><strong>Giá:</strong> <span th:text="*{price}"></span> VNĐ</p>
+    <p><strong>Danh mục:</strong> <span th:text="*{category}"></span></p>
+    <p><strong>Đường dẫn vật lý:</strong></p>
+    <code th:text="*{imageUrl}"></code>
+</div>
+
+<br/>
+<a th:href="@{/merchant/food/add}">Quay lại thêm món khác</a>
+</body>
+</html>
